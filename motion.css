@@ -1,0 +1,45 @@
+/* VAYNELI — a lightweight motion layer; existing layout and assets are unchanged. */
+/* Original horizontal lockup is cropped in a separate layer. The wave is a live canvas. */
+.hero-wave{overflow:hidden;transform:none}
+.hero-wave-canvas,.hero-logo-halo,.hero-brand-lockup{display:none;pointer-events:none;position:absolute}
+.hero-wave.wave-live{background-image:none;background-color:#030419;mask-image:none}
+.wave-live .hero-wave-canvas{display:block;inset:0;width:100%;height:100%}
+.wave-live .hero-brand-lockup{display:block;left:50%;top:48.6%;transform:translate(-50%,-50%);width:clamp(267px,42vw,600px);aspect-ratio:680/144;background:url("assets/brand-wave.png") center 48.4% / 245.882353% auto no-repeat;filter:contrast(1.45);mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 88%,transparent);mask-composite:intersect}
+.wave-live .hero-logo-halo{display:block;left:50%;top:48.6%;width:clamp(330px,49vw,710px);height:clamp(115px,13vw,200px);transform:translate(-50%,-50%);background:radial-gradient(ellipse 27% 48% at 25% 50%,rgba(153,81,255,.33),transparent 100%),radial-gradient(ellipse 43% 48% at 50% 50%,rgba(158,174,255,.23),transparent 100%),radial-gradient(ellipse 27% 48% at 75% 50%,rgba(71,238,235,.29),transparent 100%);opacity:.83;mix-blend-mode:screen}
+/* Once the matte has been separated from the original artwork, shine hugs the full mark and lettering. */
+.wave-live .hero-brand-lockup.brand-ready{background:none;mask-image:none;mix-blend-mode:normal;filter:drop-shadow(0 0 3px rgba(221,233,255,.53)) drop-shadow(0 0 10px rgba(158,162,255,.64)) drop-shadow(0 0 22px rgba(81,226,227,.31))}
+.motion-control[hidden]{display:none}
+.motion-control{position:absolute;right:clamp(16px,3vw,42px);bottom:21px;z-index:2;display:grid;place-items:center;min-height:40px;min-width:40px;padding:0;border:1px solid rgba(215,220,255,.2);background:rgba(7,9,26,.76);border-radius:50%;color:#e1e6f4;cursor:pointer}
+.motion-control:hover{border-color:var(--mint);color:var(--mint)}
+.motion-control:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.motion-control-icon{display:block;width:10px;height:13px;border-inline:3px solid currentColor}
+.motion-control[aria-pressed="true"] .motion-control-icon{width:0;height:0;border:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor;margin-left:2px}
+.next-release{margin-top:11px;color:#b8c2db;font-size:.81rem;line-height:1.55;letter-spacing:.045em;font-weight:550}
+.next-release strong{color:var(--mint);font-weight:690}
+.teaser-media{position:relative;transition:border-color .3s ease, box-shadow .3s ease}
+.teaser-media.is-playing{border-color:rgba(125,245,206,.48);box-shadow:0 12px 45px rgba(0,0,0,.4),0 0 23px rgba(125,245,206,.12)}
+.playing-meter{position:absolute;top:11px;right:11px;display:none;align-items:center;justify-content:center;gap:3px;width:42px;height:30px;border-radius:20px;background:#07091ad9;color:var(--mint);pointer-events:none;border:1px solid rgba(125,245,206,.2)}
+.is-playing .playing-meter{display:flex}
+.playing-meter i{display:block;width:3px;height:14px;background:currentColor;border-radius:3px;transform:scaleY(.5)}
+.playing-meter i:nth-child(2){height:17px}
+.playing-meter i:nth-child(3){height:12px}
+.playing-meter i:nth-child(4){height:15px}
+@media (prefers-reduced-motion:no-preference){
+ .motion-ready .hero-logo-halo{animation:logo-halo 4.2s ease-in-out infinite}
+ .motion-ready .hero-brand-lockup.brand-ready{animation:lockup-shine 4.2s ease-in-out infinite}
+ .motion-ready .hero.motion-paused .hero-brand-lockup,.motion-ready .hero.hero-outside .hero-brand-lockup{animation-play-state:paused}
+ .motion-ready .hero.motion-paused .hero-logo-halo,.motion-ready .hero.hero-outside .hero-logo-halo{animation-play-state:paused}
+ .hero-copy{animation:hero-arrive .72s cubic-bezier(.2,.8,.2,1) both}
+ .motion-reveal{animation:reveal-arrive .56s cubic-bezier(.2,.75,.2,1) both}
+ .is-playing .playing-meter i{animation:meter-bounce .74s ease-in-out infinite alternate}
+ .is-playing .playing-meter i:nth-child(2){animation-delay:-.22s;animation-duration:.61s}
+ .is-playing .playing-meter i:nth-child(3){animation-delay:-.42s;animation-duration:.89s}
+ .is-playing .playing-meter i:nth-child(4){animation-delay:-.15s;animation-duration:.67s}
+}
+@keyframes logo-halo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.11)}}
+@keyframes lockup-shine{0%,100%{filter:drop-shadow(0 0 2px rgba(221,233,255,.40)) drop-shadow(0 0 7px rgba(158,162,255,.50)) drop-shadow(0 0 15px rgba(81,226,227,.23))}50%{filter:drop-shadow(0 0 4px rgba(229,242,255,.72)) drop-shadow(0 0 13px rgba(176,170,255,.82)) drop-shadow(0 0 25px rgba(102,239,235,.50))}}
+@keyframes hero-arrive{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal-arrive{from{opacity:.72;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes meter-bounce{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
+@media(max-width:750px){.wave-live .hero-brand-lockup{top:29.5%;width:clamp(255px,78vw,360px)}.wave-live .hero-logo-halo{top:29.5%;width:90vw;height:130px}.motion-control{bottom:10px;right:13px;min-height:36px;min-width:36px}.next-release{font-size:.77rem}}
+@media(prefers-reduced-motion:reduce){.motion-control{display:none!important}.hero-wave{transform:none}.motion-reveal{animation:none!important}.teaser-media{transition:none!important}}
