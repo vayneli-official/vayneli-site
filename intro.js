@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const intro = document.querySelector('.intro');
   if (!intro) return;
-  const finish = () => { root.classList.remove('intro-on', 'intro-skip'); intro.remove(); };
+  const finish = () => { if (!intro.isConnected) return; root.classList.remove('intro-on', 'intro-skip'); intro.remove(); };
   if (!root.classList.contains('intro-on')) { intro.remove(); return; }
   const skip = () => { root.classList.add('intro-skip'); setTimeout(finish, 300); };
   intro.addEventListener('click', skip, {once: true});
