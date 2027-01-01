@@ -26,6 +26,14 @@
 @keyframes intro-word-out{to{opacity:0}}
 @keyframes intro-zoom{to{transform:scale(3.4);opacity:0}}
 @keyframes intro-open{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+/* Flight (intro.js): the dark screen fades while the V flies to its place in the page's own logo.
+   The page's V stays hidden until the flying one lands. If the flight cannot run, the zoom above is used. */
+.intro-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 46%,#10123a 0%,#07081e 42%,#03040f 100%)}
+.intro-fly .intro{animation:none;background:none}
+.intro-fly .intro-stage{animation:none;will-change:transform}
+.intro-air .intro{position:absolute;bottom:auto;pointer-events:none}
+.intro-fly .hero-brand-lockup{clip-path:inset(-60% -10% -60% 25.5%)}
+.intro-fly.intro-landed .hero-brand-lockup{clip-path:none}
 /* Calm version for people who asked their device for less motion: no spin or zoom, only a fade. */
 @media(prefers-reduced-motion:reduce){
  .intro-on .intro{animation:intro-open .35s ease 1s both}
